@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.equipment.EquipmentMapper">
+
+    <select id="selectEquipment" parameterType="map" resultType="map">
+        SELECT EQP_ID, EQP_NM, LINE_CD, STATUS, LAST_PM_DT FROM TB_EQUIPMENT WHERE EQP_ID = #{eqpId}
+    </select>
+
+    <update id="updateEquipmentStatus" parameterType="map">
+        UPDATE TB_EQUIPMENT SET STATUS = #{eqpStatus} WHERE EQP_ID = #{eqpId}
+    </update>
+
+</mapper>

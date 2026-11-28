@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.quality.InspectionMapper">
+
+    <insert id="insertInspection" parameterType="map">
+        INSERT INTO TB_INSPECTION (INSP_ID, WO_NO, INSP_TYPE, SAMPLE_QTY, PASS_YN, INSP_DT)
+        VALUES (#{inspId}, #{woNo}, #{inspType}, #{sampleQty}, #{passYn}, CURRENT_TIMESTAMP)
+    </insert>
+
+    <select id="selectInspectionList" parameterType="map" resultType="map">
+        SELECT INSP_ID, WO_NO, INSP_TYPE, SAMPLE_QTY, PASS_YN, INSP_DT
+          FROM TB_INSPECTION
+         WHERE 1 = 1
+        <if test="woNo != null"> AND WO_NO = #{woNo} </if>
+         ORDER BY INSP_DT DESC
+    </select>
+
+</mapper>

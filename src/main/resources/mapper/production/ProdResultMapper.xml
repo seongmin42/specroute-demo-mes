@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.production.ProdResultMapper">
+
+    <insert id="insertProdResult" parameterType="map">
+        INSERT INTO TB_PROD_RESULT (RESULT_ID, WO_NO, PROC_CD, GOOD_QTY, DEFECT_QTY, WORK_DT, WORKER_ID)
+        VALUES (#{resultId}, #{woNo}, #{procCd}, #{goodQty}, #{defectQty}, #{workDt}, #{workerId})
+    </insert>
+
+    <select id="selectProdResult" parameterType="map" resultType="map">
+        SELECT RESULT_ID, WO_NO, PROC_CD, GOOD_QTY, DEFECT_QTY, WORK_DT FROM TB_PROD_RESULT WHERE RESULT_ID = #{resultId}
+    </select>
+
+    <update id="updateProdResult" parameterType="map">
+        UPDATE TB_PROD_RESULT
+           SET GOOD_QTY = #{goodQty}, DEFECT_QTY = #{defectQty}, CORRECT_REASON = #{correctReason}
+         WHERE RESULT_ID = #{resultId}
+    </update>
+
+    <select id="selectProdResultList" parameterType="map" resultType="map">
+        SELECT R.RESULT_ID, R.WO_NO, W.LINE_CD, R.PROC_CD, R.GOOD_QTY, R.DEFECT_QTY, R.WORK_DT
+          FROM TB_PROD_RESULT R
+          JOIN TB_WORK_ORDER W ON W.WO_NO = R.WO_NO
+         WHERE 1 = 1
+        <if test="woNo != null"> AND R.WO_NO = #{woNo} </if>
+        <if test="workDt != null"> AND R.WORK_DT = #{workDt} </if>
+    </select>
+
+</mapper>

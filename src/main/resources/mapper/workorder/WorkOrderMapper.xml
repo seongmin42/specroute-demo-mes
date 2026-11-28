@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.workorder.WorkOrderMapper">
+
+    <insert id="insertWorkOrder" parameterType="map">
+        INSERT INTO TB_WORK_ORDER (WO_NO, ITEM_CD, LINE_CD, PLAN_QTY, PRODUCED_QTY, DUE_DT, STATUS, WO_TYPE, REF_DEFECT_ID, REG_DT)
+        VALUES (#{woNo}, #{itemCd}, #{lineCd}, #{planQty}, 0, #{dueDt}, 'RELEASED', #{woType}, #{refDefectId}, CURRENT_TIMESTAMP)
+    </insert>
+
+    <select id="selectWorkOrder" parameterType="map" resultType="map">
+        SELECT WO_NO, ITEM_CD, LINE_CD, PLAN_QTY, PRODUCED_QTY, DUE_DT, STATUS, WO_TYPE, HOLD_REASON
+          FROM TB_WORK_ORDER
+         WHERE WO_NO = #{woNo}
+    </select>
+
+    <select id="selectWorkOrderList" parameterType="map" resultType="map">
+        SELECT WO_NO, ITEM_CD, LINE_CD, PLAN_QTY, PRODUCED_QTY, DUE_DT, STATUS
+          FROM TB_WORK_ORDER
+         WHERE 1 = 1
+        <if test="lineCd != null"> AND LINE_CD = #{lineCd} </if>
+        <if test="status != null"> AND STATUS = #{status} </if>
+         ORDER BY DUE_DT
+    </select>
+
+    <update id="updateWorkOrder" parameterType="map">
+        UPDATE TB_WORK_ORDER
+           SET PLAN_QTY = COALESCE(#{planQty}, PLAN_QTY),
+               DUE_DT = COALESCE(#{dueDt}, DUE_DT),
+               LINE_CD = COALESCE(#{lineCd}, LINE_CD)
+         WHERE WO_NO = #{woNo}
+    </update>
+
+    <update id="updateWorkOrderStatus" parameterType="map">
+        UPDATE TB_WORK_ORDER
+           SET STATUS = #{status},
+               HOLD_REASON = #{holdReason}
+         WHERE WO_NO = #{woNo}
+    </update>
+
+    <update id="updateProducedQty" parameterType="map">
+        UPDATE TB_WORK_ORDER
+           SET PRODUCED_QTY = (SELECT COALESCE(SUM(GOOD_QTY), 0) FROM TB_PROD_RESULT WHERE WO_NO = #{woNo})
+         WHERE WO_NO = #{woNo}
+    </update>
+
+</mapper>

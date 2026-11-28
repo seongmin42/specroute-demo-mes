@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.material.MaterialMapper">
+
+    <select id="selectStockList" parameterType="map" resultType="map">
+        SELECT MAT_CD, MAT_NM, WH_CD, STOCK_QTY, UNIT FROM TB_MATERIAL_STOCK
+         WHERE 1 = 1
+        <if test="matCd != null"> AND MAT_CD = #{matCd} </if>
+    </select>
+
+    <update id="updateStockQty" parameterType="map">
+        UPDATE TB_MATERIAL_STOCK
+           SET STOCK_QTY = STOCK_QTY + #{deltaQty}
+         WHERE MAT_CD = #{matCd} AND WH_CD = #{whCd}
+    </update>
+
+    <insert id="insertMaterialTx" parameterType="map">
+        INSERT INTO TB_MATERIAL_TX (TX_ID, MAT_CD, WH_CD, TX_TYPE, QTY, WO_NO, TX_DT)
+        VALUES (#{txId}, #{matCd}, #{whCd}, #{txType}, #{qty}, #{woNo}, CURRENT_TIMESTAMP)
+    </insert>
+
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.quality.DefectMapper">
+
+    <insert id="insertDefect" parameterType="map">
+        INSERT INTO TB_DEFECT (DEFECT_ID, WO_NO, DEFECT_CD, DEFECT_QTY, STATUS, REG_DT)
+        VALUES (#{defectId}, #{woNo}, #{defectCd}, #{defectQty}, 'OPEN', CURRENT_TIMESTAMP)
+    </insert>
+
+    <select id="selectDefect" parameterType="map" resultType="map">
+        SELECT DEFECT_ID, WO_NO, DEFECT_CD, DEFECT_QTY, STATUS, DISPOSITION FROM TB_DEFECT WHERE DEFECT_ID = #{defectId}
+    </select>
+
+    <update id="updateDefectDisposition" parameterType="map">
+        UPDATE TB_DEFECT
+           SET DISPOSITION = #{disposition}, STATUS = 'CLOSED'
+         WHERE DEFECT_ID = #{defectId}
+    </update>
+
+</mapper>

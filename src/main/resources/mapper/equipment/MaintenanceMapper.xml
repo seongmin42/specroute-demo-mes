@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.equipment.MaintenanceMapper">
+
+    <insert id="insertBreakdown" parameterType="map">
+        INSERT INTO TB_BREAKDOWN (BD_ID, EQP_ID, SYMPTOM, OCCUR_DT, REPORTER_ID)
+        VALUES (#{bdId}, #{eqpId}, #{symptom}, CURRENT_TIMESTAMP, #{reporterId})
+    </insert>
+
+    <insert id="insertMaintRequest" parameterType="map">
+        INSERT INTO TB_MAINT_REQ (REQ_ID, EQP_ID, REQ_TYPE, PLAN_DT, CONTENT, STATUS)
+        VALUES (#{reqId}, #{eqpId}, #{reqType}, #{planDt}, #{content}, 'REQUESTED')
+    </insert>
+
+    <select id="selectMaintHistory" parameterType="map" resultType="map">
+        SELECT 'BREAKDOWN' AS KIND, BD_ID AS ID, SYMPTOM AS CONTENT, OCCUR_DT AS DT FROM TB_BREAKDOWN WHERE EQP_ID = #{eqpId}
+        UNION ALL
+        SELECT REQ_TYPE, REQ_ID, CONTENT, PLAN_DT FROM TB_MAINT_REQ WHERE EQP_ID = #{eqpId}
+         ORDER BY DT DESC
+    </select>
+
+</mapper>
