@@ -64,7 +64,14 @@ public class WorkOrderServiceImpl implements WorkOrderService {
     @Override
     @Transactional
     public Object holdWorkOrder(Map<String, Object> param) {
-        requireWorkOrder(param);
+        Map<String, Object> wo = requireWorkOrder(param);
+        if ("HOLD".equals(wo.get("STATUS")) || "CANCELED".equals(wo.get("STATUS"))) {
+            throw new IllegalStateException("이미 보류되었거나 취소된 작업지시는 보류할 수 없습니다.");
+        }
+        Object reason = param.get("holdReason");
+        if (reason == null || reason.toString().isBlank()) {
+            throw new IllegalArgumentException("보류 사유(holdReason)를 입력하세요.");
+        }
         param.put("status", "HOLD");
         workOrderMapper.updateWorkOrderStatus(param);
         return workOrderMapper.selectWorkOrder(param);
